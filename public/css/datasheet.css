@@ -36,15 +36,13 @@
     --link-line: rgb(26 26 26 / 0.25);
     --backdrop: rgb(26 26 26 / 0.4);
 
-    /* Type. One face, three sizes, two weights. */
+    /* Type. One face, three sizes. Bold is the one added weight. */
     --mono:
       "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --size-small: 0.8125em;
     --size-body: 1em;
     --size-title: 1.5em;
-    --weight-regular: 400;
     --weight-bold: 600;
-    --tracking-label: 0.08em;
 
     /* Grid. Vertical space in lines, horizontal space in columns. */
     --line: 1rlh;
@@ -54,8 +52,7 @@
     --indent: 4ch;
     --sheet: 80ch;
     --date-col: 12ch;
-    --gutter: max(16px, env(safe-area-inset-left, 0px));
-    --gutter-end: max(16px, env(safe-area-inset-right, 0px));
+    --gutter: 16px;
 
     /* Depth. One device: the hard offset shadow of a boxed part. */
     --box-shadow: 1ch 0.5rlh 0 0 var(--ink);
@@ -134,11 +131,10 @@
   }
 
   body {
-    min-block-size: 100dvh;
     background: var(--paper);
     color: var(--ink);
     font-variant-ligatures: none;
-    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -173,7 +169,7 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--rust);
+    outline: 2px solid var(--rust);
     outline-offset: 2px;
   }
 
@@ -186,15 +182,14 @@
     cursor: pointer;
     background: none;
     border: 0;
+    transition: color var(--fade);
+  }
+  button:hover {
+    color: var(--rust);
   }
 
   small {
     font-size: var(--size-small);
-  }
-
-  time,
-  .view-count {
-    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -226,13 +221,16 @@
   .main-content,
   .site-footer {
     inline-size: 100%;
-    max-inline-size: calc(var(--sheet) + var(--gutter) + var(--gutter-end));
+    max-inline-size: calc(var(--sheet) + var(--gutter) * 2);
     margin-inline: auto;
-    padding-inline: var(--gutter) var(--gutter-end);
+    padding-inline: var(--gutter);
   }
   .main-content {
     flex: 1;
     padding-block: var(--line) calc(var(--line) * 3);
+  }
+  .main-content > * + * {
+    margin-block-start: var(--line);
   }
 
   /* Masthead: name left, description right, one rule beneath. */
@@ -251,7 +249,6 @@
   }
   .site-title {
     font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-label);
   }
   .site-title a {
     text-decoration: none;
@@ -278,7 +275,6 @@
     align-items: center;
     min-block-size: 44px;
     text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
   }
   .site-nav a[aria-current="page"] {
     color: var(--rust);
@@ -290,18 +286,15 @@
     place-items: center;
     inline-size: 44px;
     block-size: 44px;
-    color: var(--ink);
-    transition: color var(--fade);
-  }
-  .site-nav button:hover {
-    color: var(--rust);
   }
   .site-nav svg {
     inline-size: 18px;
     block-size: 18px;
   }
-  .theme-toggle svg {
-    grid-area: 1 / 1;
+  /* site.js sets the same state inline; this rule is correct before it runs. */
+  :root:not([data-theme="dark"]) .sun-icon,
+  :root[data-theme="dark"] .moon-icon {
+    display: none;
   }
   /* The datasheet has one palette. Remove this button from Layout.tsx. */
   .site-nav li:has(> .palette-toggle) {
@@ -310,7 +303,7 @@
 
   /* Section label: the datasheet heading. Uppercase over a full rule. */
   .post-list-header h1,
-  .topics-title,
+  .main-content > h1,
   .topic-section h2,
   .rss-content h2,
   .about-content h2,
@@ -319,7 +312,9 @@
     padding-block-end: var(--quarter-line);
     border-block-end: 1px solid var(--rule);
     text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
+  }
+  /* TopicsIndex.tsx centers this heading with an inline style. */
+  .topic-section h2 {
     text-align: start !important;
   }
 
@@ -330,8 +325,13 @@
     margin-block-end: var(--line);
   }
   .post-list {
-    display: grid;
     container-type: inline-size;
+  }
+  .post-list > li {
+    padding-block: var(--line);
+  }
+  .post-list > li:first-child {
+    padding-block-start: 0;
   }
   .post-list > li + li {
     border-block-start: 1px solid var(--rule-faint);
@@ -340,10 +340,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--quarter-line) calc(var(--col) * 2);
-    padding-block: var(--line);
-  }
-  .post-list > li:first-child .post-card {
-    padding-block-start: 0;
   }
   .post-card h2 a {
     text-decoration-color: transparent;
@@ -362,7 +358,6 @@
   }
   .post-card p {
     color: var(--ink-muted);
-    max-inline-size: 72ch;
   }
   @container (min-width: 60ch) {
     .post-card {
@@ -405,6 +400,8 @@
     color: var(--ink-muted);
   }
   .tag {
+    display: inline-block;
+    padding-block: var(--quarter-line);
     color: var(--ink-muted);
     font-size: var(--size-small);
   }
@@ -421,11 +418,18 @@
     display: grid;
     gap: var(--line);
   }
+  /* A grid item is as wide as its longest line unless its minimum is 0. */
+  .post-content > *,
+  .about-content > *,
+  .rss-content > * {
+    min-inline-size: 0;
+  }
   .post-header {
     display: grid;
     gap: var(--quarter-line);
   }
   .post-header h1 {
+    overflow-wrap: anywhere;
     font-size: var(--size-title);
     line-height: 1.25;
   }
@@ -434,10 +438,6 @@
   }
 
   /* Prose */
-  .content {
-    display: flow-root;
-    max-inline-size: var(--sheet);
-  }
   .content > * + * {
     margin-block-start: var(--line);
   }
@@ -452,6 +452,9 @@
   .content h3 + *,
   .content h4 + * {
     margin-block-start: var(--half-line);
+  }
+  .content > :first-child {
+    margin-block-start: 0;
   }
   .content h4 {
     color: var(--ink-muted);
@@ -475,7 +478,6 @@
     font-weight: var(--weight-bold);
   }
   .content em {
-    font-style: normal;
     color: var(--rust);
   }
   .content hr {
@@ -487,12 +489,19 @@
     margin-inline: auto;
     border: 1px solid var(--rule-faint);
   }
+  .content audio {
+    display: block;
+    inline-size: 100%;
+  }
 
   /* Blockquote: the dashed box of the source. */
   .content blockquote {
     padding: var(--half-line) calc(var(--col) * 2);
     border: 1px dashed var(--ink-muted);
     color: var(--ink-muted);
+  }
+  .content blockquote > * + * {
+    margin-block-start: var(--half-line);
   }
 
   /* Tables: datasheet rows with a ruled header. */
@@ -501,18 +510,16 @@
     max-inline-size: 100%;
     overflow-x: auto;
     border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
   }
   .content th,
   .content td {
     padding: var(--quarter-line) calc(var(--col) * 2) var(--quarter-line) 0;
-    text-align: start;
     vertical-align: top;
   }
   .content th {
     border-block-end: 1px solid var(--rule);
     text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
+    text-align: start;
     font-weight: var(--weight-bold);
   }
   .content tr + tr td {
@@ -523,7 +530,6 @@
   .content code {
     padding-inline: 0.4ch;
     background: var(--paper-shade);
-    font-size: 0.95em;
   }
   .content pre {
     overflow-x: auto;
@@ -540,41 +546,34 @@
     font-size: var(--size-small);
   }
 
-  /* Syntax: ink, one rust accent, muted comments. No second hue. */
+  /* Syntax, as in a printed listing: bold keywords, rust values, muted
+     comments. Names stay ink. No second hue. */
   .hljs {
     color: var(--ink);
     background: none;
   }
   .hljs-keyword,
   .hljs-selector-tag,
-  .hljs-built_in,
-  .hljs-type,
-  .hljs-literal,
-  .hljs-number {
-    color: var(--rust);
-  }
-  .hljs-title,
+  .hljs-name,
   .hljs-section,
   .hljs-strong {
     font-weight: var(--weight-bold);
+  }
+  .hljs-string,
+  .hljs-regexp,
+  .hljs-symbol,
+  .hljs-number,
+  .hljs-literal {
+    color: var(--rust);
+  }
+  .hljs-subst {
+    color: var(--ink);
   }
   .hljs-comment,
   .hljs-quote,
   .hljs-meta,
   .hljs-doctag {
     color: var(--ink-muted);
-  }
-  .hljs-string,
-  .hljs-regexp,
-  .hljs-attr,
-  .hljs-attribute,
-  .hljs-property,
-  .hljs-variable,
-  .hljs-template-variable,
-  .hljs-params,
-  .hljs-operator,
-  .hljs-punctuation {
-    color: var(--ink);
   }
   .hljs-addition {
     background: var(--paper-shade);
@@ -588,11 +587,11 @@
   }
 
   /* Mermaid: rendered server-side in the light theme; inverted in dark. */
+  /* Edges use currentColor, so the color is fixed to the light ink. */
   .mermaid-diagram {
     display: block;
-    max-inline-size: 100%;
     margin-inline: auto;
-    overflow-x: auto;
+    color: #1a1a1a;
   }
   .mermaid-error {
     padding: var(--half-line) calc(var(--col) * 2);
@@ -615,9 +614,6 @@
   }
 
   /* Tags index */
-  .topics-title {
-    margin-block-end: var(--line);
-  }
   .topic-section + .topic-section {
     margin-block-start: calc(var(--line) * 1.5);
   }
@@ -640,7 +636,7 @@
   .rss-content h2 {
     margin-block-start: var(--line);
   }
-  .about-content ul {
+  .rss-content ul {
     padding-inline-start: var(--indent);
     list-style: "- ";
   }
@@ -689,12 +685,13 @@
     margin-inline-end: var(--col);
     border: 1px solid var(--ink);
     background: var(--paper);
-    color: var(--ink);
     text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
     font-size: var(--size-small);
     box-shadow: var(--box-shadow);
-    transition: transform var(--fade), box-shadow var(--fade);
+    transition:
+      color var(--fade),
+      transform var(--fade),
+      box-shadow var(--fade);
   }
   button.copy:active,
   dialog form button[type="submit"]:active {
@@ -704,7 +701,7 @@
 
   /* Search dialog: a boxed part on a dimmed sheet. */
   dialog {
-    inline-size: min(60ch, calc(100vw - var(--gutter) - var(--gutter-end)));
+    inline-size: min(60ch, calc(100vw - var(--gutter) * 2));
     max-block-size: min(80dvh, 40rlh);
     margin: 15dvh auto auto;
     padding: var(--line) calc(var(--col) * 2);
@@ -766,8 +763,9 @@
   #search-results:empty {
     display: none;
   }
-  #search-results .post-list {
-    gap: var(--half-line);
+  .search-result-link {
+    display: block;
+    padding-block: var(--quarter-line);
   }
 
   /* Footer: a rule, then one muted line. */
@@ -826,8 +824,16 @@
     }
     :root {
       --paper: #ffffff;
+      --paper-shade: #f2f2f0;
       --ink: #000000;
+      --ink-muted: #5e5e5e;
+      --rust: #b13b1e;
       --rule: #000000;
+      --rule-faint: #dcdcd8;
+      --link-line: rgb(26 26 26 / 0.25);
+    }
+    .mermaid-diagram {
+      filter: none;
     }
     .content a::after {
       content: " <" attr(href) ">";
