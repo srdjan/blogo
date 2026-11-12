@@ -117,10 +117,15 @@ space is counted in columns (`ch`).
 
 ### Glyphs
 
-The hosted font is a Latin subset with 229 code points. It has `•`, `·`, and
-`—`. It does not have the box-drawing block (U+2500-259F) or arrows (`→`,
-`←`). Draw rules and boxes with CSS borders. Do not type `───` or `→` into
-markup: a fallback font draws them at another width.
+The font has two files per weight. The Latin subset (229 code points, about
+21 KB) draws all ordinary text. The full JetBrains Mono v2.304 file (1317 code
+points, about 92 KB) draws only arrows, math, box drawing, blocks, shapes,
+and dingbats (`U+2190-22FF, U+2500-25FF, U+2700-27BF`). A browser loads the
+full file only for a page that uses one of those characters.
+
+So `───`, `┌─┐`, `░`, `→`, `⇐`, and `✕` all render in JetBrains Mono and align
+to the column grid. ASCII diagrams in code blocks line up. Section rules still
+use CSS borders, because a border spans any width and a glyph run does not.
 
 ## Components
 
@@ -160,11 +165,6 @@ into its place.
 The classes `u-shell` and `u-flow-lg` occur in `SearchResults.tsx`, but no
 stylesheet defines them. This system keeps that state.
 
-Three characters in the markup are not in the hosted font, so a fallback font
-draws them: `&lArr;` in the Back links, `→` in `RSSSubscription.tsx`, and `✕`
-on the button that closes the search dialog. Replace them with ASCII when the
-TSX changes.
-
 Print uses the light palette in both themes and hides the navigation, the
 dialog, and every button.
 
@@ -173,7 +173,8 @@ dialog, and every button.
 | Decision | Rationale | Date |
 | --- | --- | --- |
 | JetBrains Mono, not Berkeley Mono | Berkeley Mono is commercial; JetBrains Mono is already self-hosted | 2026-11-11 |
-| CSS borders, not box-drawing glyphs | The hosted subset has no U+2500-259F | 2026-11-11 |
+| CSS borders for section rules | A border spans any width; a glyph run does not | 2026-11-11 |
+| Full font behind a `unicode-range` | Box drawing and arrows render in JetBrains Mono; ordinary pages keep the 21 KB subset | 2026-11-11 |
 | Line height 1.6, not 1.17 | The source value suits ASCII art, not paragraphs | 2026-11-11 |
 | One accent, no second syntax hue | The source uses one spot color | 2026-11-11 |
 | Rust for code values, bold for keywords | Strings and names had the same ink. A keyword is clear from its word; a value is not | 2026-11-11 |

@@ -17,6 +17,13 @@ Download the following font files and place them in this directory:
 
 - `jetbrains-mono-v18-latin-regular.woff2` (400)
 - `jetbrains-mono-v18-latin-600.woff2` (600)
+- `jetbrains-mono-v2.304-regular.woff2` (400, full character set)
+- `jetbrains-mono-v2.304-600.woff2` (600, full character set)
+
+The full files come from the JetBrains release `v2.304`
+(`fonts/webfonts/JetBrainsMono-Regular.woff2` and `-SemiBold.woff2`).
+`datasheet.css` loads them only for arrows, math, box drawing, blocks,
+shapes, and dingbats.
 
 ## Download Instructions
 

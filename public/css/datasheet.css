@@ -19,6 +19,24 @@
   font-display: swap;
   src: url("/fonts/jetbrains-mono-v18-latin-600.woff2") format("woff2");
 }
+/* The full font, only for what the Latin subset lacks: arrows, math, box
+   drawing, blocks, shapes, dingbats. A page without them never loads it. */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-v2.304-regular.woff2") format("woff2");
+  unicode-range: U+2190-22FF, U+2500-25FF, U+2700-27BF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-v2.304-600.woff2") format("woff2");
+  unicode-range: U+2190-22FF, U+2500-25FF, U+2700-27BF;
+}
 
 /* ------------------------------------------------------------ tokens */
 @layer tokens {
