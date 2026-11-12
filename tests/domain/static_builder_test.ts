@@ -442,6 +442,32 @@ Deno.test("StaticBuilder - fingerprints assets and rewrites HTML references", as
   assertEquals(manifest["/css/main.css"], newName);
 });
 
+Deno.test("StaticBuilder - rewrites font URLs inside CSS before hashing the CSS", async () => {
+  const fileWriter = createMockFileWriter({
+    "fonts/a.woff2": "FONT",
+    "css/main.css": '@font-face{src:url("/fonts/a.woff2")}',
+  });
+  const builder = createStaticBuilder({
+    contentService: createMemoryContentService([MOCK_POST]),
+    routes: createMockRoutes(),
+    fileWriter,
+    logger: createRecordingLogger(),
+    publicDir: "public",
+    atprotoEnabled: true,
+  });
+
+  const result = await builder.build({
+    outputDir: "_site",
+    baseUrl: "https://blog.example.com",
+  });
+
+  assertEquals(result.ok, true);
+  assertEquals(
+    fileWriter.written.get("_site/css/main.e61122470e0002eb.css"),
+    '@font-face{src:url("/fonts/a.f054427aa311df80.woff2")}',
+  );
+});
+
 Deno.test("StaticBuilder - building twice does not double-hash assets", async () => {
   const fileWriter = createMockFileWriter({
     "css/main.css": "body{color:red}",

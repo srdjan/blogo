@@ -350,9 +350,32 @@ const fingerprintAssets = async (
 
   const manifest: Record<string, string> = {};
 
-  for (const filePath of listed.value) {
-    const ext = filePath.substring(filePath.lastIndexOf("."));
-    if (!FINGERPRINT_EXTENSIONS.has(ext)) continue;
+  const rewriteReferences = (text: string): string =>
+    Object.entries(manifest).reduce(
+      (result, [original, fingerprinted]) =>
+        result.replaceAll(original, fingerprinted),
+      text,
+    );
+
+  // CSS goes last: its font URLs are rewritten before its own hash is taken.
+  const assets = listed.value.filter((filePath) =>
+    FINGERPRINT_EXTENSIONS.has(filePath.substring(filePath.lastIndexOf(".")))
+  );
+  const ordered = [
+    ...assets.filter((filePath) => !filePath.endsWith(".css")),
+    ...assets.filter((filePath) => filePath.endsWith(".css")),
+  ];
+
+  for (const filePath of ordered) {
+    if (filePath.endsWith(".css")) {
+      const css = await fileWriter.readText(filePath);
+      if (!css.ok) return fail(css.error);
+      const rewritten = rewriteReferences(css.value);
+      if (rewritten !== css.value) {
+        const written = await fileWriter.writeFile(filePath, rewritten);
+        if (!written.ok) return fail(written.error);
+      }
+    }
 
     const bytes = await fileWriter.readBytes(filePath);
     if (!bytes.ok) return fail(bytes.error);
@@ -382,17 +405,8 @@ const fingerprintAssets = async (
     const read = await fileWriter.readText(filePath);
     if (!read.ok) return fail(read.error);
 
-    let html = read.value;
-    let changed = false;
-
-    for (const [original, fingerprinted] of Object.entries(manifest)) {
-      if (html.includes(original)) {
-        html = html.replaceAll(original, fingerprinted);
-        changed = true;
-      }
-    }
-
-    if (changed) {
+    const html = rewriteReferences(read.value);
+    if (html !== read.value) {
       const written = await fileWriter.writeFile(filePath, html);
       if (!written.ok) return fail(written.error);
     }
