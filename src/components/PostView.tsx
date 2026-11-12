@@ -3,6 +3,7 @@ import type { Post } from "../lib/types.ts";
 import { html } from "../http/render-vnode.ts";
 import { deriveTopicsFromTags } from "../config/topics.ts";
 import { ViewCount } from "./ViewCount.tsx";
+import { ArrowLeftIcon } from "./Icons.tsx";
 
 export const PostView = (props: { readonly post: Post }) => {
   const { post } = props;
@@ -67,7 +68,7 @@ export const PostView = (props: { readonly post: Post }) => {
           swap="innerHTML"
           pushUrl="true"
         >
-          &lArr; Back
+          <ArrowLeftIcon /> Back
         </a>
       </nav>
     </>

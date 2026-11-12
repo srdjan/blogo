@@ -30,6 +30,7 @@ import {
 import { generateRSS, generateTopicRssFeed } from "../rss.ts";
 import { SearchResults } from "../components/SearchResults.tsx";
 import { About } from "../components/About.tsx";
+import { ArrowLeftIcon } from "../components/Icons.tsx";
 import { createSlug, createTagName, createUrlPath } from "../lib/types.ts";
 import { match } from "../lib/result.ts";
 import { generateRobotsTxt, generateSitemap } from "../sitemap.ts";
@@ -298,7 +299,7 @@ export const createRouteHandlers = (
               swap="innerHTML"
               pushUrl="true"
             >
-              &lArr; Back
+              <ArrowLeftIcon /> Back
             </a>
           </section>
         ),

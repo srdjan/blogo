@@ -213,6 +213,13 @@
 
 /* -------------------------------------------------------- components */
 @layer components {
+  /* Inline icon sized to the text */
+  .icon {
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+  }
+
   /* Skip link */
   .skip-link {
     position: absolute;

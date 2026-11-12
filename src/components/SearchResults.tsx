@@ -1,3 +1,4 @@
+import { ArrowLeftIcon } from "./Icons.tsx";
 import type { Post } from "../lib/types.ts";
 
 export const SearchResults = (props: {
@@ -49,7 +50,7 @@ export const SearchResults = (props: {
           swap="innerHTML"
           pushUrl="true"
         >
-          &lArr; Back
+          <ArrowLeftIcon /> Back
         </a>
       </nav>
     </>

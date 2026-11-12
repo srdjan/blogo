@@ -1,10 +1,11 @@
+import { ArrowLeftIcon } from "./Icons.tsx";
 export const About = () => {
   return (
     <div class="about-content" role="presentation">
       <h1>Hi, I'm Srdjan...</h1>
       <p>
-        This is my personal blog built for experimenting with AI agents
-        and ability to fine tune custom writing styles.
+        This is my personal blog built for experimenting with AI agents and
+        ability to fine tune custom writing styles.
       </p>
       <p>
         Built with{" "}
@@ -27,9 +28,11 @@ export const About = () => {
 
       <h2>About me</h2>
       <p>
-        I have extensive experience in product & technology leadership roles, and currently, as an SVP of Architecture at
-        First Advantage, I lead product platform modernization. Previous roles include Technical Principal
-        at ThoughtWorks, Chief Architect at Lifion by ADP and CTO at Cignium Technologies.
+        I have extensive experience in product & technology leadership roles,
+        and currently, as an SVP of Architecture at First Advantage, I lead
+        product platform modernization. Previous roles include Technical
+        Principal at ThoughtWorks, Chief Architect at Lifion by ADP and CTO at
+        Cignium Technologies.
       </p>
       <nav class="social-links" aria-label="Social media links">
         <a
@@ -132,7 +135,7 @@ export const About = () => {
           swap="innerHTML"
           pushUrl="true"
         >
-          &lArr; Back
+          <ArrowLeftIcon /> Back
         </a>
       </nav>
     </div>

@@ -1,6 +1,7 @@
 import type { LayoutProps } from "../lib/types.ts";
 import type { SiteConfig } from "../domain/config.ts";
 import { renderVNode } from "../http/render-vnode.ts";
+import { CloseIcon } from "./Icons.tsx";
 
 // Inline script to initialize the theme from localStorage before first paint.
 // Must run synchronously (no defer/async) to prevent flash of wrong theme.
@@ -362,7 +363,9 @@ export const renderLayout = (props: LayoutProps, site: SiteConfig): string => {
               <section>
                 <header>
                   <h2 id="search-heading">Search</h2>
-                  <button type="button" aria-label="Close search">✕</button>
+                  <button type="button" aria-label="Close search">
+                    <CloseIcon />
+                  </button>
                 </header>
                 <form id="search-form" role="search" action="/search">
                   <input
