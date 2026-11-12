@@ -13,6 +13,7 @@
     "check": "deno check src/ tests/ scripts/",
     "smoke": "deno test --allow-read --allow-write tests/result_test.ts tests/types_test.ts",
     "frontmatter:check": "deno run --allow-read scripts/check_frontmatter.ts",
+    "fonts:subset": "uv run --no-project --python 3.14 --with fonttools[woff]==4.60.1 python -I scripts/subset_fonts.py && deno fmt public/css/datasheet.css",
     "hooks:install": "git config core.hooksPath .githooks",
     "setup": "mkdir -p public/css public/js content/posts && curl -sL https://cdn.jsdelivr.net/npm/htmx.org@4.0.0/dist/htmx.min.js -o public/js/htmx.min.js",
     "build": "deno run --allow-net --allow-read --allow-env --allow-write src/app/build.ts",

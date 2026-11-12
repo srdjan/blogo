@@ -188,7 +188,7 @@ export const renderLayout = (props: LayoutProps, site: SiteConfig): string => {
         <link
           rel="preload"
           as="font"
-          href="/fonts/jetbrains-mono-v18-latin-regular.woff2"
+          href="/fonts/jetbrains-mono-latin-400.woff2"
           type="font/woff2"
           crossorigin="anonymous"
         />

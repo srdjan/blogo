@@ -117,15 +117,28 @@ space is counted in columns (`ch`).
 
 ### Glyphs
 
-The font has two files per weight. The Latin subset (229 code points, about
-21 KB) draws all ordinary text. The full JetBrains Mono v2.304 file (1317 code
-points, about 92 KB) draws only arrows, math, box drawing, blocks, shapes,
-and dingbats (`U+2190-22FF, U+2500-25FF, U+2700-27BF`). A browser loads the
-full file only for a page that uses one of those characters.
+The font is JetBrains Mono v2.304, vendored in `vendor/jetbrains-mono/` and cut
+into seven subsets by `deno task fonts:subset`. Each subset has a
+`unicode-range` of only the characters it has. A page downloads a subset only
+when it uses one of those characters.
 
-So `───`, `┌─┐`, `░`, `→`, `⇐`, and `✕` all render in JetBrains Mono and align
-to the column grid. ASCII diagrams in code blocks line up. Section rules still
-use CSS borders, because a border spans any width and a glyph run does not.
+| Subset      | Weights  | Size, 400 | Loads on                               |
+| ----------- | -------- | --------- | -------------------------------------- |
+| latin       | 400, 600 | 15.5 KB   | every page (includes the footer `⊣∆⊢`) |
+| latin-ext   | 400, 600 | 12.2 KB   | accented letters                       |
+| arrows      | 400      | 4.7 KB    | `→` and other arrows                   |
+| math        | 400      | 10.4 KB   | math operators                         |
+| technical   | 400      | 9.8 KB    | technical symbols                      |
+| drawing     | 400      | 7.1 KB    | `───`, `┌─┐`, `░`, shapes            |
+| symbols     | 400      | 3.4 KB    | `⚠` and other dingbats                 |
+
+The subsets have no ligature tables, because the stylesheet turns ligatures
+off. That halves each subset. Symbols have no 600 file; bold text borrows the
+400 glyph. Interface arrows and the close mark are SVG icons
+(`src/components/Icons.tsx`), so they need no font.
+
+Section rules use CSS borders, because a border spans any width and a glyph
+run does not.
 
 ## Components
 
@@ -166,7 +179,8 @@ dialog, and every button.
 | --- | --- | --- |
 | JetBrains Mono, not Berkeley Mono | Berkeley Mono is commercial; JetBrains Mono is already self-hosted | 2026-11-11 |
 | CSS borders for section rules | A border spans any width; a glyph run does not | 2026-11-11 |
-| Full font behind a `unicode-range` | Box drawing and arrows render in JetBrains Mono; ordinary pages keep the 21 KB subset | 2026-11-11 |
+| Vendored source, seven `unicode-range` subsets | Box drawing and arrows render in JetBrains Mono; an ordinary page loads one 15.5 KB file | 2026-11-11 |
+| SVG for interface arrows | A glyph in the page layout would load a symbol subset on every page | 2026-11-11 |
 | Line height 1.6, not 1.17 | The source value suits ASCII art, not paragraphs | 2026-11-11 |
 | One accent, no second syntax hue | The source uses one spot color | 2026-11-11 |
 | Rust for code values, bold for keywords | Strings and names had the same ink. A keyword is clear from its word; a value is not | 2026-11-11 |

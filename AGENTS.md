@@ -17,6 +17,7 @@ deno task fmt                # Format code
 deno task metrics            # Per-module LOC, branch count, and fan-in for src/
 deno task coverage           # Run tests with coverage and print the report
 deno task frontmatter:check  # Validate the frontmatter of every post
+deno task fonts:subset       # Rebuild the JetBrains Mono subsets (needs uv)
 deno task at:publish         # Publish posts to AT Protocol
 deno task at:pull            # Pull documents from AT Protocol into content/posts/
 deno task at:verify          # Check the AT Protocol configuration
