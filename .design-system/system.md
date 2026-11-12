@@ -1,8 +1,8 @@
 # Datasheet: the blogo design system
 
-The stylesheet is `public/css/datasheet.css`. It replaces `public/css/main.css`
-and uses the class names that the components already use. The site does not
-link it yet. The swap steps are at the end of this file.
+The stylesheet is `public/css/datasheet.css`. `Layout.tsx` links it. It uses
+the class names that the components already use. It replaced `main.css` and
+the two-palette toggle on 2026-11-11.
 
 The design comes from andrea.bio. That page is an 80-column technical
 datasheet: one monospace face, ink on white, one rust accent, and uppercase
@@ -149,18 +149,10 @@ The boxed part is the only element with a shadow. The shadow marks a thing that
 the reader can operate. A button press removes the shadow and moves the button
 into its place.
 
-## Swap steps
+## Notes
 
-1. In `src/components/Layout.tsx`, change the stylesheet link from
-   `/css/main.css` to `/css/datasheet.css`. Or replace the content of
-   `main.css`.
-2. Remove the palette button from `Layout.tsx`, the `togglePalette` code from
-   `public/js/site.js`, the `data-palette` attribute, and the palette part of
-   the theme init script. Until then, the stylesheet hides the button.
-3. Set the `theme-color` meta and `manifest.json` `theme_color` to `#1a1a1a`.
-4. Optional: format `formattedDate` as `YYYY/MM/DD`. The source uses that form,
-   and it fills the 12ch date column.
-5. Delete `main.css` when nothing links to it.
+The dates use `toLocaleDateString()`. The source writes dates as `YYYY/MM/DD`,
+which also fills the 12ch date column. That change is open.
 
 The classes `u-shell` and `u-flow-lg` occur in `SearchResults.tsx`, but no
 stylesheet defines them. This system keeps that state.

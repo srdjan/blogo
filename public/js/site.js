@@ -37,7 +37,6 @@ const Core = {
   init() {
     this.setupEventListeners();
     this.initTheme();
-    this.initPalette();
 
     // Initialize home link to have correct behavior on first page load
     const homeLink = document.querySelector('a[href="/"].link');
@@ -61,23 +60,6 @@ const Core = {
     if (themeToggle) {
       themeToggle.addEventListener("click", () => this.toggleTheme());
     }
-  },
-
-  initPalette() {
-    // Palette attribute is already set by the inline <script> in <head>.
-    // Only attach the toggle listener here.
-    const paletteToggle = document.querySelector(".palette-toggle");
-    if (paletteToggle) {
-      paletteToggle.addEventListener("click", () => this.togglePalette());
-    }
-  },
-
-  togglePalette() {
-    const current = document.documentElement.getAttribute("data-palette") ||
-      "automerge";
-    const next = current === "automerge" ? "default" : "automerge";
-    document.documentElement.setAttribute("data-palette", next);
-    localStorage.setItem("palette", next);
   },
 
   toggleTheme() {
@@ -137,7 +119,6 @@ const Core = {
 
         // The body swap removed every listener bound inside body
         this.initTheme();
-        this.initPalette();
         Search.init();
         this.updateActiveNavLink();
         ensureSearchToggleWorks();

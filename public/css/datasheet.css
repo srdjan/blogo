@@ -314,10 +314,6 @@
   :root[data-theme="dark"] .moon-icon {
     display: none;
   }
-  /* The datasheet has one palette. Remove this button from Layout.tsx. */
-  .site-nav li:has(> .palette-toggle) {
-    display: none;
-  }
 
   /* Section label: the datasheet heading. Uppercase over a full rule. */
   .post-list-header h1,

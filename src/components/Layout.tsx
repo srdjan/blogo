@@ -2,10 +2,10 @@ import type { LayoutProps } from "../lib/types.ts";
 import type { SiteConfig } from "../domain/config.ts";
 import { renderVNode } from "../http/render-vnode.ts";
 
-// Inline script to initialize theme/palette from localStorage before first paint.
+// Inline script to initialize the theme from localStorage before first paint.
 // Must run synchronously (no defer/async) to prevent flash of wrong theme.
 const themeInitScript =
-  `(function(){var d=document.documentElement;var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}d.setAttribute("data-theme",t);var p=localStorage.getItem("palette")||"automerge";d.setAttribute("data-palette",p)})();`;
+  `(function(){var d=document.documentElement;var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}d.setAttribute("data-theme",t)})();`;
 
 export const renderLayout = (props: LayoutProps, site: SiteConfig): string => {
   const {
@@ -115,7 +115,7 @@ export const renderLayout = (props: LayoutProps, site: SiteConfig): string => {
   const jsonLdPayload = jsonLdItems.length === 1 ? jsonLdItems[0] : jsonLdItems;
 
   const html = (
-    <html lang="en" data-palette="automerge">
+    <html lang="en">
       <head>
         <meta charSet="UTF-8" />
         <meta
@@ -180,10 +180,10 @@ export const renderLayout = (props: LayoutProps, site: SiteConfig): string => {
 
         <meta name="author" content={author} />
         <meta name="robots" content={robotsMeta} />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#1a1a1a" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <script>{themeInitScript}</script>
-        <link rel="stylesheet" href="/css/main.css" />
+        <link rel="stylesheet" href="/css/datasheet.css" />
         <link
           rel="preload"
           as="font"
@@ -286,34 +286,6 @@ export const renderLayout = (props: LayoutProps, site: SiteConfig): string => {
                   >
                     About
                   </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="palette-toggle"
-                    aria-label="Switch color palette"
-                    title="Switch color palette (Default/Automerge)"
-                  >
-                    {/* Simple dotted grid icon */}
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <circle cx="4" cy="4" r="1"></circle>
-                      <circle cx="10" cy="4" r="1"></circle>
-                      <circle cx="16" cy="4" r="1"></circle>
-                      <circle cx="4" cy="10" r="1"></circle>
-                      <circle cx="10" cy="10" r="1"></circle>
-                      <circle cx="16" cy="10" r="1"></circle>
-                      <circle cx="4" cy="16" r="1"></circle>
-                      <circle cx="10" cy="16" r="1"></circle>
-                      <circle cx="16" cy="16" r="1"></circle>
-                    </svg>
-                  </button>
                 </li>
                 <li>
                   <button
