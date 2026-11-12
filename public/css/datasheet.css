@@ -411,8 +411,9 @@
     align-items: baseline;
     gap: 0;
   }
-  .tags li + li::before,
-  .tag-grid li + li::before {
+  /* The bullet trails its tag, so a wrapped line never starts with one. */
+  .tags li:not(:last-child)::after,
+  .tag-grid li:not(:last-child)::after {
     content: "\2022";
     padding-inline: var(--col);
     color: var(--ink-muted);
