@@ -3,7 +3,7 @@ title: "Tutorial: Foundational Architecture in Effektive"
 date: 2026-11-27
 tags: [Architecture, TypeScript, Effect, Concurrency]
 excerpt: Build a quote workflow with checked port dependencies, scoped resources, and explicit retry contracts.
-draft: true
+draft: false
 ---
 
 A quote workflow prices items, reserves stock, and saves a quote. Suppose you
